@@ -16,7 +16,7 @@
       width: 100%; border: none; font-weight: bold; font-size: 1.2rem;
     }
     .btn-red:hover { background: linear-gradient(45deg, #b71c1c, #d32f2f); transform: translateY(-3px); }
-    input.form-control, .form-select { text-transform: uppercase; border-radius: 10px; padding: 12px; }
+    input.form-control, .form-select, textarea.form-control { text-transform: uppercase; border-radius: 10px; padding: 12px; }
     .form-label { font-weight: 700; color: #333; }
   </style>
 </head>
@@ -36,9 +36,10 @@
               <label class="form-label">Seccional Perteneciente</label>
               <select name="SECCIONAL_PERTENECE" id="sec1" class="form-select" required><option value="">Seleccione...</option></select>
             </div>
+            
             <div class="col-md-6">
-              <label class="form-label">Seccional Designada</label>
-              <select name="DESIGNADO_A" id="sec2" class="form-select" required><option value="">Seleccione...</option></select>
+              <label class="form-label">Designado A</label>
+              <input type="text" name="DESIGNADO_A" class="form-control" placeholder="LOCAL O ESCUELA" required>
             </div>
 
             <div class="col-md-6">
@@ -53,6 +54,11 @@
             <div class="col-md-6"><label class="form-label">Referente</label><input type="text" name="REFERENTE" class="form-control" required></div>
             <div class="col-md-6"><label class="form-label">Teléfono del Referente</label><input type="text" name="TEL_REFERENTE" class="form-control" required></div>
             
+            <div class="col-12">
+              <label class="form-label">Observación</label>
+              <textarea name="OBSERVACION" class="form-control" rows="2" placeholder="DATOS ADICIONALES..."></textarea>
+            </div>
+
             <div class="col-12 mt-5"><button type="button" onclick="enviar()" class="btn-red">ENVIAR REGISTRO</button></div>
           </form>
         </div>
@@ -61,7 +67,6 @@
   </div>
 
   <script>
-    // Generador automático de seccionales 1-45
     const llenarSelect = (id) => {
       const select = document.getElementById(id);
       for (let i = 1; i <= 45; i++) {
@@ -71,10 +76,10 @@
         select.appendChild(opt);
       }
     };
-    llenarSelect('sec1'); llenarSelect('sec2');
+    llenarSelect('sec1');
 
     async function enviar() {
-      // --- REEMPLAZA ESTO CON TU URL /EXEC ---
+      // TU URL ACTUALIZADA
       const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx5C3exNwWZsSiegBM-AjvvT9PjEZaYbTl0dY4Pam_JjY_H1q38hcy_JBVFqhqS5nSz/exec"; 
       
       const form = document.getElementById('formRegistro');
@@ -85,7 +90,7 @@
 
       Swal.fire({
         title: 'GUARDANDO...',
-        text: 'Enviando registro...',
+        text: 'Procesando registro...',
         iconColor: '#d32f2f',
         showConfirmButton: false,
         allowOutsideClick: false,
@@ -99,12 +104,7 @@
           body: JSON.stringify(data)
         });
 
-        Swal.fire({ 
-            icon: 'success', 
-            title: '¡LOGRADO!', 
-            text: 'Datos enviados correctamente a la hoja.', 
-            confirmButtonColor: '#d32f2f' 
-        });
+        Swal.fire({ icon: 'success', title: '¡REGISTRADO!', text: 'Datos guardados correctamente.', confirmButtonColor: '#d32f2f' });
         form.reset();
       } catch (e) {
         Swal.fire({ icon: 'error', title: 'Error', text: 'Error de conexión.' });
